@@ -110,9 +110,9 @@ pip install -r requirements.txt
 jupyter notebook notebooks/AA_202627_Project.ipynb
 ```
 
-## 🧹 Preprocessing decisions
+## 🧹 Preprocessing and evaluation decisions
 
-The cleaning and shared preprocessing live in [`notebooks/02_preprocessing.ipynb`](notebooks/02_preprocessing.ipynb), [`src/preprocessing/cleaning.py`](src/preprocessing/cleaning.py) and [`src/features/build.py`](src/features/build.py). Decisions approved by the team (full log in [`docs/DECISIONS.md`](docs/DECISIONS.md)):
+The cleaning, shared preprocessing and evaluation protocol live in [`notebooks/02_preprocessing.ipynb`](notebooks/02_preprocessing.ipynb), [`notebooks/03_evaluation_protocol.ipynb`](notebooks/03_evaluation_protocol.ipynb), [`src/supervised/evaluation.py`](src/supervised/evaluation.py), [`src/preprocessing/cleaning.py`](src/preprocessing/cleaning.py) and [`src/features/build.py`](src/features/build.py). Decisions approved by the team (full log in [`docs/DECISIONS.md`](docs/DECISIONS.md); how each one fits the syllabus in [`docs/COURSE_SCOPE.md`](docs/COURSE_SCOPE.md#syllabus-check-of-our-decisions)):
 
 | Decision | What we do | Why |
 |---|---|---|
@@ -125,6 +125,11 @@ The cleaning and shared preprocessing live in [`notebooks/02_preprocessing.ipynb
 | **Names** (D-011) | Placeholder names ("No Name", "Unknown", "-") treated as missing; `Name` only used through `HasName` | They mean "no name" |
 | **Duplicates** (D-012) | Listings identical except `PetID` dropped (14,993 → 14,984 rows) | The same pet could otherwise be in both training and test folds |
 | **Model inputs** (D-016) | 23 columns: one-hot nominal, scaled ordinal, `log1p` + scaled skewed numbers, binary flags; IDs and raw text excluded | One pipeline for every classifier keeps the comparison fair |
+| **Grouped cross-validation** (D-017) | 5-fold `StratifiedGroupKFold` by `RescuerID`, seed 42 | Models are tested on rescuers they never saw; random splits overestimate ROC-AUC by ~0.03–0.04 for flexible models |
+| **Metrics** (D-018) | Macro-F1 as main metric; balanced accuracy, recall of "not adopted", ROC-AUC (binary); quadratic weighted kappa (speed); accuracy for reference only | With 72% adopted, accuracy rewards ignoring the minority class |
+| **Baselines** (D-019) | Majority-class and stratified-random `DummyClassifier` for every target | Every model must beat "no learning" |
+| **Imbalance** (D-020) | `class_weight="balanced"` where supported; no resampling | Stays within the syllabus and inside the folds |
+| **Tuning** (D-021) | `GridSearchCV` with the same grouped folds; nested CV for the final models | Scores from the folds used for tuning are optimistic |
 
 ## 🛣️ Roadmap
 
