@@ -110,12 +110,24 @@ pip install -r requirements.txt
 jupyter notebook notebooks/AA_202627_Project.ipynb
 ```
 
+## 🧹 Preprocessing decisions
+
+The cleaning and shared preprocessing live in [`notebooks/02_preprocessing.ipynb`](notebooks/02_preprocessing.ipynb), [`src/preprocessing/cleaning.py`](src/preprocessing/cleaning.py) and [`src/features/build.py`](src/features/build.py). Key decisions approved by the team (full log in [`docs/DECISIONS.md`](docs/DECISIONS.md)):
+
+| Decision | What we do | Why |
+|---|---|---|
+| **3-class adoption speed** (D-013) | `AdoptionSpeed3` = {0–1 fast, 2–3 medium, 4 not adopted}, alongside the original 5 classes | Suggested by the template; same-day adoption (class 0) is only 2.7% of listings |
+| **Rare categories** (D-014) | Breeds and states with < 1% of the *training* rows are merged into one "infrequent" category, inside the pipeline | 176 breeds, 3 of which cover 72%; learning the grouping per fold avoids leakage |
+| **`RescuerCount`** (D-015) | Number of listings by the same rescuer is kept as a feature; Task 1 results are reported **with and without it** | Clearest single signal (63% → 83% adoption), uses no target, but counts listings that may be in the test fold |
+
+Other cleaning steps: breeds of the wrong species set to unknown, repeated `Breed2` removed, placeholder names treated as missing, duplicate listings dropped (14,993 → 14,984 rows). Everything learned from the data (encoding, grouping, scaling) is fitted inside a scikit-learn `Pipeline` on the training folds only.
+
 ## 🛣️ Roadmap
 
 | Milestone | Scope | Status |
 |---|---|---|
 | **M1** · Project setup & data understanding | Repo, docs, Kaggle research, robust data loading, data audit | 🟡 In progress |
-| **M2** · EDA & preprocessing | Distributions, target balance, cleaning, encoding, feature construction | ⚪ Planned |
+| **M2** · EDA & preprocessing | Distributions, target balance, cleaning, encoding, feature construction | 🟡 In review |
 | **M3** · Supervised learning | Baselines, 5 classifiers, binary / multiclass / cat-vs-dog experiments | ⚪ Planned |
 | **M4** · Unsupervised learning | Clustering adopted pets, internal & external validation, own task | ⚪ Planned |
 | **M5** · Evaluation & interpretation | Model comparison, error analysis, critical discussion | ⚪ Planned |
