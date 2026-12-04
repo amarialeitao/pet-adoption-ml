@@ -112,7 +112,7 @@ jupyter notebook notebooks/AA_202627_Project.ipynb
 
 ## 🧹 Preprocessing decisions
 
-The cleaning and shared preprocessing live in [`notebooks/02_preprocessing.ipynb`](notebooks/02_preprocessing.ipynb), [`src/preprocessing/cleaning.py`](src/preprocessing/cleaning.py) and [`src/features/build.py`](src/features/build.py). Key decisions approved by the team (full log in [`docs/DECISIONS.md`](docs/DECISIONS.md)):
+The cleaning and shared preprocessing live in [`notebooks/02_preprocessing.ipynb`](notebooks/02_preprocessing.ipynb), [`src/preprocessing/cleaning.py`](src/preprocessing/cleaning.py) and [`src/features/build.py`](src/features/build.py). Decisions approved by the team (full log in [`docs/DECISIONS.md`](docs/DECISIONS.md)):
 
 | Decision | What we do | Why |
 |---|---|---|
@@ -120,7 +120,11 @@ The cleaning and shared preprocessing live in [`notebooks/02_preprocessing.ipynb
 | **Rare categories** (D-014) | Breeds and states with < 1% of the *training* rows are merged into one "infrequent" category, inside the pipeline | 176 breeds, 3 of which cover 72%; learning the grouping per fold avoids leakage |
 | **`RescuerCount`** (D-015) | Number of listings by the same rescuer is kept as a feature; Task 1 results are reported **with and without it** | Clearest single signal (63% → 83% adoption), uses no target, but counts listings that may be in the test fold |
 
-Other cleaning steps: breeds of the wrong species set to unknown, repeated `Breed2` removed, placeholder names treated as missing, duplicate listings dropped (14,993 → 14,984 rows). Everything learned from the data (encoding, grouping, scaling) is fitted inside a scikit-learn `Pipeline` on the training folds only.
+| **Cleaning before CV, learning inside CV** (D-009) | Deterministic, target-free fixes run once on all data; encoding, grouping and scaling are fitted inside a scikit-learn `Pipeline` on the training folds only | Prevents information from the test folds leaking into training |
+| **Breed fixes** (D-010) | Breed of the wrong species → unknown; `Breed2 == Breed1` → 0; a lone `Breed2` is moved to `Breed1` | Guessing the real breed would invent data; a repeated breed is not a mix |
+| **Names** (D-011) | Placeholder names ("No Name", "Unknown", "-") treated as missing; `Name` only used through `HasName` | They mean "no name" |
+| **Duplicates** (D-012) | Listings identical except `PetID` dropped (14,993 → 14,984 rows) | The same pet could otherwise be in both training and test folds |
+| **Model inputs** (D-016) | 23 columns: one-hot nominal, scaled ordinal, `log1p` + scaled skewed numbers, binary flags; IDs and raw text excluded | One pipeline for every classifier keeps the comparison fair |
 
 ## 🛣️ Roadmap
 
