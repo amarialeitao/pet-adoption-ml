@@ -9,5 +9,3 @@ jupyter>=1.0
 nbconvert>=7.0
 # Optional, only if the team approves resampling (see docs/COURSE_SCOPE.md)
 # imbalanced-learn>=0.12
-# Optional, only if the team decides to use Orange3
-# orange3>=3.36
