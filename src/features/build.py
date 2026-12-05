@@ -65,8 +65,14 @@ BINARY = ["HasName", "IsMixedBreed", "IsFree", "HasVideo"]
 FEATURES = NOMINAL + ORDINAL + SKEWED + BINARY
 
 
+def feature_list(exclude: tuple[str, ...] = ()) -> list[str]:
+    """Model input columns, optionally without some (e.g. RescuerCount)."""
+    return [c for c in FEATURES if c not in exclude]
+
+
 def make_preprocessor(min_frequency: float | int = 0.01,
-                      scale: bool = True) -> ColumnTransformer:
+                      scale: bool = True,
+                      exclude: tuple[str, ...] = ()) -> ColumnTransformer:
     """Unfitted ColumnTransformer shared by every Task 1 classifier.
 
     Parameters
@@ -79,17 +85,22 @@ def make_preprocessor(min_frequency: float | int = 0.01,
         Standardise numeric columns. Needed for distance-based and linear
         models (k-NN, SVM, logistic regression, MLP); harmless for trees and
         Naive Bayes, so it is on by default to keep one pipeline for all.
+    exclude
+        Columns to leave out, e.g. ``("RescuerCount",)`` for the "without
+        RescuerCount" runs required by D-015. Pass ``feature_list(exclude)``
+        as the input columns in that case.
     """
+    keep = lambda cols: [c for c in cols if c not in exclude]
     onehot = OneHotEncoder(handle_unknown="infrequent_if_exist",
                            min_frequency=min_frequency, sparse_output=False)
     log = FunctionTransformer(np.log1p, feature_names_out="one-to-one")
     numeric = [StandardScaler()] if scale else []
     return ColumnTransformer(
         [
-            ("nominal", onehot, NOMINAL),
-            ("ordinal", make_pipeline(*numeric) if numeric else "passthrough", ORDINAL),
-            ("skewed", make_pipeline(log, *numeric), SKEWED),
-            ("binary", "passthrough", BINARY),
+            ("nominal", onehot, keep(NOMINAL)),
+            ("ordinal", make_pipeline(*numeric) if numeric else "passthrough", keep(ORDINAL)),
+            ("skewed", make_pipeline(log, *numeric), keep(SKEWED)),
+            ("binary", "passthrough", keep(BINARY)),
         ],
         verbose_feature_names_out=True,
     )

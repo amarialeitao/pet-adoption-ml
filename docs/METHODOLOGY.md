@@ -30,15 +30,19 @@ flowchart LR
 
 ## Evaluation protocol (Task 1)
 
-| Item | Plan |
+Implemented in [`src/supervised/evaluation.py`](../src/supervised/evaluation.py) and explained in [`notebooks/03_evaluation_protocol.ipynb`](../notebooks/03_evaluation_protocol.ipynb). Decisions D-017 to D-021.
+
+| Item | Protocol |
 |---|---|
-| Splitting | Stratified k-fold CV (k = 5 or 10) with a fixed `random_state`. Consider **grouped CV by `RescuerID`** to avoid rescuer leakage, and compare. |
-| Leakage control | All preprocessing (imputation, scaling, encoding, resampling) inside a scikit-learn `Pipeline`, fitted on training folds only. |
-| Binary metrics | Balanced accuracy, precision / recall / F1 per class, macro-F1, ROC-AUC, confusion matrix. |
-| Multiclass metrics | Macro-F1, per-class recall, confusion matrix; **Quadratic Weighted Kappa** as an extra metric because the target is ordinal (to be approved, see `RESEARCH.md` §5.2). |
-| Imbalance | Class weights and/or resampling, applied only to training folds. |
-| Cats vs. dogs | Same protocol on each subset; compare against the joint model **evaluated on the same subset**. |
-| Reporting | Mean ± standard deviation across folds. |
+| Splitting | 5-fold `StratifiedGroupKFold` with `groups = RescuerID`, shuffled, `random_state = 42` (`make_cv()`). Plain stratified k-fold is used only to show how optimistic random splits are. |
+| Leakage control | All learned preprocessing (encoding, rare-category grouping, scaling) inside a scikit-learn `Pipeline`, refitted on each training fold. |
+| Binary metrics (`ADOPTION`) | **Macro-F1** (main), balanced accuracy, recall of "not adopted", ROC-AUC; accuracy for reference. |
+| Multiclass metrics (`AdoptionSpeed`, `AdoptionSpeed3`) | **Macro-F1** (main), balanced accuracy, quadratic weighted kappa, accuracy. |
+| Baselines | `DummyClassifier` majority class and stratified random, for every target. |
+| Imbalance | `class_weight="balanced"` where supported; no resampling. |
+| Tuning | `GridSearchCV` with the same grouped splitter on the training data; nested CV for the final models. |
+| Cats vs. dogs | Same protocol on each species; compare with the joint model's out-of-fold predictions **on the same animals**. |
+| Reporting | Mean ± standard deviation over test folds, train mean, per-class report and confusion matrix from out-of-fold predictions. |
 
 ## Evaluation protocol (Task 2)
 

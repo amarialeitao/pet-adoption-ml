@@ -32,6 +32,25 @@ Task 1 needs **5 classifiers from at least 3** of these families (plus optionall
 
 `KMeans`, `AgglomerativeClustering` (single / complete / average / Ward linkage), with internal metrics (silhouette, Davies–Bouldin, Calinski–Harabasz) and external metrics against `AdoptionSpeed` (adjusted Rand index, normalised mutual information, homogeneity / completeness, purity).
 
+## Syllabus check of our decisions
+
+Every preprocessing and evaluation decision (D-009 to D-021), checked against the syllabus and the professor's statement (`AA_202627_Project.ipynb`, 26 Nov 2026).
+
+| Decision | Technique | Classification | Basis |
+|---|---|---|---|
+| D-009, D-016 | Pipelines; one-hot encoding, scaling, `log1p` | Within syllabus | Hands-on ML: feature transformation |
+| D-010, D-011, D-012 | Correcting inconsistencies, placeholder values, duplicates | Within syllabus | Statement: "data can contain errors/typos, whose correction might improve the analysis" |
+| D-013, D-014, D-016 | Grouping classes and rare categories; binning `Age` | Within syllabus | Statement: grouping values "in categories (aggregation into bins)"; 3 classes suggested for `AdoptionSpeed` |
+| D-015, D-016 | Constructed features (`RescuerCount`, `HasName`, …) | Within syllabus | Hands-on ML: feature construction |
+| D-017 | Stratified **grouped** k-fold by `RescuerID` | Within syllabus (a variant of cross-validation) | Statement requires cross-validation; grouping is a justified choice of folds to avoid leakage, explained in `03_evaluation_protocol.ipynb` |
+| D-018 | Macro-F1, balanced accuracy, recall, ROC-AUC, confusion matrices | Within syllabus | Model evaluation; statement asks for several measures, per-class results and confusion matrices |
+| D-018 | Quadratic weighted kappa | Potentially within syllabus (approved by the team) | An evaluation **metric**, not a model; it accounts for the order of the `AdoptionSpeed` classes, as the statement asks for "more adequate" metrics. Secondary metric only; must be explained in the notebook |
+| D-019 | Dummy baselines | Within syllabus | Model evaluation |
+| D-020 | `class_weight="balanced"` | Within syllabus | Statement: class imbalance must be taken into consideration; reweighting classes inside the learner, no resampling |
+| D-021 | Grid search; nested cross-validation | Within syllabus | Model selection: hyperparameters chosen by cross-validation, kept separate from the final estimate |
+
+No decision uses an outside-syllabus technique.
+
 ## Rule for anything else
 
 Every technique proposed from outside research is classified as:
