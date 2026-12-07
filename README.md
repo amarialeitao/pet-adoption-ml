@@ -138,7 +138,7 @@ The cleaning, shared preprocessing and evaluation protocol live in [`notebooks/0
 | **M1** · Project setup & data understanding | Repo, docs, Kaggle research, robust data loading, data audit | 🟡 In progress |
 | **M2** · EDA & preprocessing | Distributions, target balance, cleaning, encoding, feature construction | 🟡 In review |
 | **M3** · Supervised learning | Baselines, 5 classifiers, binary / multiclass / cat-vs-dog experiments | ⚪ Planned |
-| **M4** · Unsupervised learning | Clustering adopted pets, internal & external validation, own task | ⚪ Planned |
+| **M4** · Unsupervised learning | Clustering adopted pets, internal & external validation, own task | 🟡 In progress |
 | **M5** · Evaluation & interpretation | Model comparison, error analysis, critical discussion | ⚪ Planned |
 | **M6** · Final notebook & submission | Clean notebook, HTML export, `AA202627nn.zip` | ⚪ Planned |
 

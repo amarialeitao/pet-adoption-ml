@@ -34,7 +34,7 @@ Task 1 needs **5 classifiers from at least 3** of these families (plus optionall
 
 ## Syllabus check of our decisions
 
-Every preprocessing and evaluation decision (D-009 to D-021), checked against the syllabus and the professor's statement (`AA_202627_Project.ipynb`, 26 Nov 2026).
+Every preprocessing, evaluation and clustering decision (D-009 to D-021, D-028 to D-032), checked against the syllabus and the professor's statement (`AA_202627_Project.ipynb`, 26 Nov 2026).
 
 | Decision | Technique | Classification | Basis |
 |---|---|---|---|
@@ -48,6 +48,11 @@ Every preprocessing and evaluation decision (D-009 to D-021), checked against th
 | D-019 | Dummy baselines | Within syllabus | Model evaluation |
 | D-020 | `class_weight="balanced"` | Within syllabus | Statement: class imbalance must be taken into consideration; reweighting classes inside the learner, no resampling |
 | D-021 | Grid search; nested cross-validation | Within syllabus | Model selection: hyperparameters chosen by cross-validation, kept separate from the final estimate |
+| D-028, D-029 | Choosing the population and the clustering features; target kept out | Within syllabus | Hands-on ML: feature selection; unsupervised learning |
+| D-030 | `log1p`, min–max scaling, one-hot weighting, Euclidean distance | Within syllabus | Feature transformation; distance-based models (choice of distance and scaling) |
+| D-031 | k-means; agglomerative clustering (single, complete, average, Ward) | Within syllabus | Distance-based clustering; hierarchical clustering |
+| D-032 | Silhouette, Davies–Bouldin, Calinski–Harabasz; ARI, NMI, homogeneity/completeness | Within syllabus | Statement asks for internal and external clustering metrics |
+| D-032 | Permutation test of NMI | Potentially within syllabus | A resampling check of an evaluation metric (shuffle the labels, recompute the metric), not a model; it only tells whether a metric value could arise by chance. Must be explained in the notebook (it is, §5.1) |
 
 No decision uses an outside-syllabus technique.
 
