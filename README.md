@@ -130,6 +130,11 @@ The cleaning, shared preprocessing and evaluation protocol live in [`notebooks/0
 | **Baselines** (D-019) | Majority-class and stratified-random `DummyClassifier` for every target | Every model must beat "no learning" |
 | **Imbalance** (D-020) | `class_weight="balanced"` where supported; no resampling | Stays within the syllabus and inside the folds |
 | **Tuning** (D-021) | `GridSearchCV` with the same grouped folds; nested CV for the final models | Scores from the folds used for tuning are optimistic |
+| **Task 2 population** (D-028) | Cluster adopted pets only (10,790); `AdoptionSpeed` never used to build clusters or choose k, only to evaluate and describe them | The statement asks about adopted pets; using speed would turn clustering into a weak supervised task |
+| **Task 2 features** (D-029) | 17 pet/listing features; `State`, `Breed1`, `RescuerCount` only to describe clusters | Groups of pets, not of places or rescuers; 176 one-hot breeds would swamp the distance |
+| **Task 2 scaling** (D-030) | `log1p` on counts, [0, 1] scaling, one-hot × 1/√2, Euclidean distance | Every feature adds at most 1 to the squared distance; z-scores let rare values (videos) dominate |
+| **Task 2 methods** (D-031) | k-means (k = 2…10, `n_init=10`) and single/complete/average/Ward linkage; k = 3 by silhouette | Both clustering families of the syllabus; k chosen without the target |
+| **Task 2 evaluation** (D-032) | Silhouette, Davies–Bouldin, Calinski–Harabasz; ARI, NMI, homogeneity/completeness vs speed; permutation test and single-feature NMI as references | Internal and external metrics as the statement asks; "above chance" is not the same as "useful" |
 
 ## 🛣️ Roadmap
 
