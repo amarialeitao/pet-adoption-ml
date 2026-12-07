@@ -132,6 +132,11 @@ The cleaning, shared preprocessing and evaluation protocol live in [`notebooks/0
 | **Tuning** (D-021) | `GridSearchCV` with the same grouped folds; nested CV for the final models | Scores from the folds used for tuning are optimistic |
 | **Best `ADOPTION` classifier** (D-023) | Class-weighted, L2-regularised logistic regression | Tied with the RBF SVM on macro-F1 (0.665 vs 0.669) in nested grouped CV, about 0.01 lower ROC-AUC; least overfitting, interpretable, 4–5× cheaper ([`04_task1_1_binary.ipynb`](notebooks/04_task1_1_binary.ipynb)) |
 | **Best `AdoptionSpeed` classifier** (D-027) | RBF SVM, for both 3 and 5 classes | Tied with logistic regression on macro-F1 (0.496 for 3 classes) but higher QWK in 4/5 (3 classes) and 5/5 folds (5 classes), so its mistakes are smaller on an ordered target ([`05_task1_2_multiclass.ipynb`](notebooks/05_task1_2_multiclass.ipynb)) |
+| **Task 2 population** (D-028) | Cluster adopted pets only (10,790); `AdoptionSpeed` never used to build clusters or choose k, only to evaluate and describe them | The statement asks about adopted pets; using speed would turn clustering into a weak supervised task |
+| **Task 2 features** (D-029) | 17 pet/listing features; `State`, `Breed1`, `RescuerCount` only to describe clusters | Groups of pets, not of places or rescuers; 176 one-hot breeds would swamp the distance |
+| **Task 2 scaling** (D-030) | `log1p` on counts, [0, 1] scaling, one-hot × 1/√2, Euclidean distance | Every feature adds at most 1 to the squared distance; z-scores let rare values (videos) dominate |
+| **Task 2 methods** (D-031) | k-means (k = 2…10, `n_init=10`) and single/complete/average/Ward linkage; k = 3 by silhouette | Both clustering families of the syllabus; k chosen without the target |
+| **Task 2 evaluation** (D-032) | Silhouette, Davies–Bouldin, Calinski–Harabasz; ARI, NMI, homogeneity/completeness vs speed; permutation test and single-feature NMI as references | Internal and external metrics as the statement asks; "above chance" is not the same as "useful" |
 
 ## 🛣️ Roadmap
 
@@ -140,7 +145,7 @@ The cleaning, shared preprocessing and evaluation protocol live in [`notebooks/0
 | **M1** · Project setup & data understanding | Repo, docs, Kaggle research, robust data loading, data audit | 🟡 In progress |
 | **M2** · EDA & preprocessing | Distributions, target balance, cleaning, encoding, feature construction | 🟡 In review |
 | **M3** · Supervised learning | Baselines, 5 classifiers, binary / multiclass / cat-vs-dog experiments | ⚪ Planned |
-| **M4** · Unsupervised learning | Clustering adopted pets, internal & external validation, own task | ⚪ Planned |
+| **M4** · Unsupervised learning | Clustering adopted pets, internal & external validation, own task | 🟡 In progress |
 | **M5** · Evaluation & interpretation | Model comparison, error analysis, critical discussion | ⚪ Planned |
 | **M6** · Final notebook & submission | Clean notebook, HTML export, `AA202627nn.zip` | ⚪ Planned |
 
