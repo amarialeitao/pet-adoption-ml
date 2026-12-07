@@ -130,6 +130,7 @@ The cleaning, shared preprocessing and evaluation protocol live in [`notebooks/0
 | **Baselines** (D-019) | Majority-class and stratified-random `DummyClassifier` for every target | Every model must beat "no learning" |
 | **Imbalance** (D-020) | `class_weight="balanced"` where supported; no resampling | Stays within the syllabus and inside the folds |
 | **Tuning** (D-021) | `GridSearchCV` with the same grouped folds; nested CV for the final models | Scores from the folds used for tuning are optimistic |
+| **Best `ADOPTION` classifier** (D-023) | Class-weighted, L2-regularised logistic regression | Tied with the RBF SVM on macro-F1 (0.665 vs 0.669) in nested grouped CV, about 0.01 lower ROC-AUC; least overfitting, interpretable, 4–5× cheaper ([`04_task1_1_binary.ipynb`](notebooks/04_task1_1_binary.ipynb)) |
 
 ## 🛣️ Roadmap
 
