@@ -34,7 +34,7 @@ Task 1 needs **5 classifiers from at least 3** of these families (plus optionall
 
 ## Syllabus check of our decisions
 
-Every preprocessing, evaluation and clustering decision (D-009 to D-021, D-028 to D-032), checked against the syllabus and the professor's statement (`AA_202627_Project.ipynb`, 26 Nov 2026).
+Every preprocessing, evaluation and clustering decision (D-009 to D-021, D-028 to D-036), checked against the syllabus and the professor's statement (`AA_202627_Project.ipynb`, 26 Nov 2026).
 
 | Decision | Technique | Classification | Basis |
 |---|---|---|---|
@@ -53,6 +53,9 @@ Every preprocessing, evaluation and clustering decision (D-009 to D-021, D-028 t
 | D-031 | k-means; agglomerative clustering (single, complete, average, Ward) | Within syllabus | Distance-based clustering; hierarchical clustering |
 | D-032 | Silhouette, Davies–Bouldin, Calinski–Harabasz; ARI, NMI, homogeneity/completeness | Within syllabus | Statement asks for internal and external clustering metrics |
 | D-032 | Permutation test of NMI | Potentially within syllabus | A resampling check of an evaluation metric (shuffle the labels, recompute the metric), not a model; it only tells whether a metric value could arise by chance. Must be explained in the notebook (it is, §5.1) |
+| D-033, D-034 | Aggregating listings into one profile per rescuer (shares, means, medians); outcome kept out | Within syllabus | Hands-on ML: feature construction and selection |
+| D-035 | `log1p`, min–max scaling, Euclidean distance; k-means and agglomerative clustering | Within syllabus | Distance-based clustering; hierarchical clustering (same methods as D-030/D-031) |
+| D-036 | η² (correlation ratio) of rescuer outcomes by cluster; NMI; permutation test | Within syllabus (η²); potentially within (permutation test, as D-032) | η² is the R² of predicting a numeric outcome by its cluster mean (ISL §3.1.3, regression evaluation); used only to describe clusters, not as a model |
 
 No decision uses an outside-syllabus technique.
 
