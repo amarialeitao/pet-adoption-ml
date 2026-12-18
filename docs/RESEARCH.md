@@ -92,7 +92,7 @@ XGBoost, LightGBM, CatBoost; pretrained CNN image features (DenseNet, EfficientN
 
 ## 6. Methodological limitations to keep in mind
 
-- Our data is modified, contains injected errors and has no images or sentiment, so Kaggle feature importances may not transfer.
+- Our data is a selected and modified version of the competition data and has no images or sentiment, so Kaggle feature importances may not transfer. (The "injected errors" we first suspected were parsing artefacts; see `reports/EDA_DIAGNOSTIC.md` §1.)
 - `AdoptionSpeed` buckets are defined by listing time; some listings may simply have been removed, so "not adopted" can mix different situations.
 - Target noise near class boundaries caps achievable multiclass performance.
 - Rescuer-level correlation can inflate cross-validated scores (see §4.1).
