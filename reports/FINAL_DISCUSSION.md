@@ -74,7 +74,7 @@ The parameter studies (`04 §4`, `05 §3`) show a common pattern:
 | Hyperparameters chosen on the test folds | Nested CV (D-021) | Nested scores are slightly lower than the best grid-search scores, e.g. tree 0.636 vs 0.647 (`04 §5`) |
 | Duplicate listings | 9 rows removed (D-012) | `02_preprocessing.ipynb` |
 
-One risk is only partly handled: **`RescuerCount` is computed on all listings** (D-015), including listings that may be in the test fold. It uses no target, and its gain survives grouped CV, so it is not just memorising rescuers. But a model in production would not know how many listings a new rescuer will post. We therefore report every result without it too. Without `RescuerCount`, macro-F1 drops by 0.01–0.02 for most models (`04 §5`) and up to 0.03 for the speed targets (`05 §4`), and the ranking of the models does not change, **except** that bagging becomes the best `ADOPTION` model (0.663 vs 0.658 for the SVM and 0.648 for logistic regression). If the team considers the stricter setting the main one, D-023 should be revisited.
+One risk is only partly handled: **`RescuerCount` is computed on all listings** (D-015), including listings that may be in the test fold. It uses no target, and its gain survives grouped CV, so it is not just memorising rescuers. But a model in production would not know how many listings a new rescuer will post. We therefore report every result without it too. Without `RescuerCount`, macro-F1 drops by 0.01–0.02 for most models (`04 §5`) and up to 0.03 for the speed targets (`05 §4`), and the ranking of the models does not change, **except** that bagging becomes the best `ADOPTION` model (0.663 vs 0.658 for the SVM and 0.648 for logistic regression). The team discussed this on 18 Dec 2026 and kept logistic regression (D-023): the "with `RescuerCount`" setting stays the main one, and the bagging result is reported as a sensitivity check.
 
 **Class imbalance.** It was handled with class weights only (D-020), with no resampling. All models predict with their default threshold. We did not tune a threshold for a specific cost of errors, which would be the next step if a shelter gave us the relative cost of a missed "not adopted" pet (`04 §8`).
 
@@ -215,4 +215,4 @@ These were not done; they are listed so the limitations above are not read as ov
 
 ---
 
-*Decision status:* D-033 to D-036 (Task 2.2) are still **Proposed** in `docs/DECISIONS.md` and need the team's approval before the final notebook is built.
+*Decision status:* all decisions used in this discussion are accepted in `docs/DECISIONS.md` (D-033 to D-036 for Task 2.2 on 18 Dec 2026).
