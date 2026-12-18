@@ -137,6 +137,10 @@ The cleaning, shared preprocessing and evaluation protocol live in [`notebooks/0
 | **Task 2 scaling** (D-030) | `log1p` on counts, [0, 1] scaling, one-hot × 1/√2, Euclidean distance | Every feature adds at most 1 to the squared distance; z-scores let rare values (videos) dominate |
 | **Task 2 methods** (D-031) | k-means (k = 2…10, `n_init=10`) and single/complete/average/Ward linkage; k = 3 by silhouette | Both clustering families of the syllabus; k chosen without the target |
 | **Task 2 evaluation** (D-032) | Silhouette, Davies–Bouldin, Calinski–Harabasz; ARI, NMI, homogeneity/completeness vs speed; permutation test and single-feature NMI as references | Internal and external metrics as the statement asks; "above chance" is not the same as "useful" |
+| **Task 2.2 question** (D-033) | Cluster rescuers with ≥ 3 listings (1,003 rescuers, 9,586 listings) by how they list their pets; compare adoption across groups afterwards | Shares need several listings to mean something; checked at 2, 5 and 10 listings |
+| **Task 2.2 features** (D-034) | 13 per-rescuer aggregates (volume, species, age, declared care, presentation); no outcome used | Describes how a rescuer works, not where it is |
+| **Task 2.2 scaling and methods** (D-035) | Shares in [0, 1], skewed features `log1p` then [0, 1]; k-means and four linkages; k = 3 | Same logic as D-030/D-031; k = 3 is the silhouette and Davies–Bouldin best and very stable |
+| **Task 2.2 evaluation** (D-036) | Internal metrics; outcomes compared with η², a permutation test and single-feature references | Outcomes per rescuer are numbers, not labels, so η² replaces ARI/NMI ([`08_task2_2_rescuer_profiles.ipynb`](notebooks/08_task2_2_rescuer_profiles.ipynb)) |
 
 ## 🛣️ Roadmap
 
